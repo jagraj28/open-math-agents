@@ -12,3 +12,4 @@ Hand-off list for the proving chat.
 | oeis-a065806 (conjectures 1-2) | https://github.com/lefttosolve2/open-math-agents/pull/16288 | induction on the swap process | medium-hard |
 | oeis-a005810 | https://github.com/lefttosolve2/open-math-agents/pull/16691 | prime direction only | medium |
 | mse-4887134 | branch oma/mse-4887134 (PR link in PR_LINKS.md) | prime direction only (Fermat's little theorem, `ZMod.pow_card_sub_one_eq_one`); the converse is open | easy (one direction only) |
+| oeis-a343099 | branch oma/oeis-a343099 (PR link in PR_LINKS.md) | exceptions direction only: the 13 listed numbers are not sums of three distinct odd squares (finite check with `decide`, a, b, c ≤ 12) | easy (one direction only) |
