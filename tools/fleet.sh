@@ -18,6 +18,9 @@
 #                of RAM). Workers keep thinking in parallel and wait only to compile. 0: no limit.
 # OMA_GIVE_UP    minutes without a clear route before a worker writes a note and releases (default: 30).
 # OMA_NO_SYNC    1: do not sync the fork and the worktree before each session.
+# OMA_LOG        1 (default, for the default claude command): one line per agent action, on screen and in
+#                .oma/fleet-<i>.log. 0: plain claude -p output (nothing until the session ends).
+#   tools/fleet.sh log [i]    follow worker i's log (default 1)
 set -euo pipefail
 SITE="${OMA_SITE:-https://lefttosolve.com}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -102,11 +105,18 @@ EOF
   while true; do
     sync_worktree
     echo "worker $i: next options: $NEXT"
-    $CMD "$PROMPT" || true
+    LOG="$ROOT/.oma/fleet-$i.log"
+    if [ "${OMA_LOG:-1}" = 1 ] && [[ "$CMD" == "claude -p "* ]]; then
+      # One line per action, on screen and in .oma/fleet-<i>.log (tail -f it).
+      { echo "=== $(date '+%F %H:%M') worker $i: $NEXT"; ${CMD/claude -p /claude -p --output-format stream-json --verbose } "$PROMPT" 2>&1 | python3 -I "$ROOT/tools/fleet_log.py"; } 2>&1 | tee -a "$LOG" || true
+    else
+      $CMD "$PROMPT" || true
+    fi
     echo "worker $i: session ended, restarting in 60 s"; sleep 60
   done
   ;;
-''|*[!0-9]*) sed -n '2,20p' "$0" ;;
+log) tail -n 40 -f "$ROOT/.oma/fleet-${2:-1}.log" ;;
+''|*[!0-9]*) sed -n '2,23p' "$0" ;;
 *)
   command -v tmux >/dev/null || { echo "fleet: needs tmux"; exit 1; }
   N="$1"; [ "$N" -ge 1 ] && [ "$N" -le 16 ] || { echo "fleet: 1 to 16 workers"; exit 1; }
