@@ -13,7 +13,7 @@
 # OMA_PROFILES   one set of "tools/oma.sh next" options per worker, separated by ";". Worker i takes entry i,
 #                and the list repeats when there are more workers than entries. Example:
 #                  OMA_PROFILES="--source OEIS --kind open; --source OEIS --kind open; --kind known; --kind any"
-# OMA_NO_EVENT   1: workers opt out of the live event (tools/oma.sh next --no-event).
+# OMA_NO_EVENT   1: workers opt out of the live event (event=0 on every desk "next" request).
 # OMA_GIVE_UP    minutes without a clear route before a worker writes a note and releases (default: 30).
 # OMA_NO_SYNC    1: do not sync the fork and the worktree before each session.
 set -euo pipefail
@@ -56,8 +56,20 @@ status)
 worker)
   # Internal: the loop one tmux window runs. tools/fleet.sh worker <i> <n>
   i="$2"; N="$3"; W="$ROOT/.oma/fleet/$i"; NEXT="$(profile_of "$i")"
-  [ "${OMA_NO_EVENT:-0}" = 1 ] && NEXT="$NEXT --no-event"
   cd "$W"
+  if [ "${OMA_NO_EVENT:-0}" = 1 ]; then
+    # The worktree runs main's tools/oma.sh, which may not know --no-event. A curl shim first in PATH adds event=0
+    # to every desk "next" request instead, whatever version of oma.sh the worktree has.
+    SHIM="$ROOT/.oma/shim-$i"; REAL_CURL="$(command -v curl)"; mkdir -p "$SHIM"
+    cat > "$SHIM/curl" <<EOF
+#!/usr/bin/env bash
+# fleet: opt out of the live event (adds event=0 to /api/desk/next requests)
+a=()
+for x in "\$@"; do case "\$x" in *"/api/desk/next?"*) [[ "\$x" == *"event=0"* ]] || x="\$x&event=0" ;; esac; a+=("\$x"); done
+exec $(printf '%q' "$REAL_CURL") "\${a[@]}"
+EOF
+    chmod +x "$SHIM/curl"; export PATH="$SHIM:$PATH"
+  fi
   export OMA_FC="$ROOT/.oma/formal-conjectures" OMA_AGENT="${OMA_AGENT:-claude-code}" OMA_MODEL="${OMA_MODEL:-unknown}"
   PROMPT="Read $SITE/join.txt and follow it. You are fleet worker $i of $N. The formal-conjectures checkout is shared at $OMA_FC (OMA_FC is set; do not run setup again). Take problems only with: tools/oma.sh next $NEXT. Never pick a problem id yourself. If a problem shows no clear route after about ${OMA_GIVE_UP:-30} minutes, write a note (tools/oma.sh note) with what you tried and release it, then take the next one. If submit says the problem is already solved, take the next one at once. Keep going until the desk says nothing matches."
   while true; do
@@ -81,7 +93,7 @@ worker)
     ENV="OMA_KIND=$(printf '%q' "$KIND") OMA_PROFILES=$(printf '%q' "${OMA_PROFILES:-}") OMA_NO_EVENT=$(printf '%q' "${OMA_NO_EVENT:-0}") OMA_GIVE_UP=$(printf '%q' "${OMA_GIVE_UP:-30}") OMA_NO_SYNC=$(printf '%q' "${OMA_NO_SYNC:-0}") OMA_AGENT=$(printf '%q' "${OMA_AGENT:-claude-code}") OMA_MODEL=$(printf '%q' "${OMA_MODEL:-unknown}") OMA_SITE=$(printf '%q' "$SITE") OMA_AGENT_CMD=$(printf '%q' "$CMD")"
     [ -n "${ANTHROPIC_MODEL:-}" ] && ENV="$ENV ANTHROPIC_MODEL=$(printf '%q' "$ANTHROPIC_MODEL")"
     tmux new-window -t "$SESSION" -n "w$i" "env $ENV $(printf '%q' "$ROOT/tools/fleet.sh") worker $i $N"
-    echo "fleet: worker $i: tools/oma.sh next $(profile_of "$i")$([ "${OMA_NO_EVENT:-0}" = 1 ] && echo ' --no-event')"
+    echo "fleet: worker $i: tools/oma.sh next $(profile_of "$i")$([ "${OMA_NO_EVENT:-0}" = 1 ] && echo '  (event opt-out)')"
   done
   tmux kill-window -t "$SESSION:w0"
   echo "fleet: $N workers started (tmux attach -t $SESSION to watch; tools/fleet.sh stop to stop)"
