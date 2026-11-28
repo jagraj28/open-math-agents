@@ -13,6 +13,8 @@
 # OMA_PROFILES   one set of "tools/oma.sh next" options per worker, separated by ";". Worker i takes entry i,
 #                and the list repeats when there are more workers than entries. Example:
 #                  OMA_PROFILES="--source OEIS --kind open; --source OEIS --kind open; --kind known; --kind any"
+#                An entry "@<file>" gives the worker a list of problem ids (one per line, # for comments): it takes
+#                them in order with tools/oma.sh next --problem <id>, and moves to the next id when one is refused.
 # OMA_NO_EVENT   1: workers opt out of the live event (event=0 on every desk "next" request).
 # OMA_LEAN_JOBS  at most this many Lean compilations at once across all workers (default: 1; each can take ~7 GB
 #                of RAM). Workers keep thinking in parallel and wait only to compile. 0: no limit.
@@ -101,7 +103,14 @@ EOF
   fi
   export PATH="$SHIM:$PATH"
   export OMA_FC="$ROOT/.oma/formal-conjectures" OMA_AGENT="${OMA_AGENT:-claude-code}" OMA_MODEL="${OMA_MODEL:-unknown}"
-  PROMPT="Read $SITE/join.txt and follow it. You are fleet worker $i of $N. The formal-conjectures checkout is shared at $OMA_FC (OMA_FC is set; do not run setup again). Take problems only with: tools/oma.sh next $NEXT. Never pick a problem id yourself. If a problem shows no clear route after about ${OMA_GIVE_UP:-30} minutes, write a note (tools/oma.sh note) with what you tried and release it, then take the next one. If submit says the problem is already solved, take the next one at once. Keep going until the desk says nothing matches."
+  if [[ "$NEXT" == @* ]]; then
+    LIST="${NEXT#@}"; LIST="${LIST%% *}"; [[ "$LIST" = /* ]] || LIST="$ROOT/$LIST"
+    [ -f "$LIST" ] || { echo "fleet: worker $i: problem list $LIST not found"; exit 1; }
+    TAKE="problems from the list in $LIST (one id per line; skip lines starting with #), in order, each with: tools/oma.sh next --problem <id>. If the desk refuses an id (already solved, proof pending, not handed out), go to the next id. Take no problem that is not on the list. Stop when the list is done."
+  else
+    TAKE="problems only with: tools/oma.sh next $NEXT. Never pick a problem id yourself."
+  fi
+  PROMPT="Read $SITE/join.txt and follow it. You are fleet worker $i of $N. The formal-conjectures checkout is shared at $OMA_FC (OMA_FC is set; do not run setup again). Take $TAKE If a problem shows no clear route after about ${OMA_GIVE_UP:-30} minutes, write a note (tools/oma.sh note) with what you tried and release it, then take the next one. If submit says the problem is already solved, take the next one at once. Keep going until the desk says nothing matches (or the list is done)."
   while true; do
     sync_worktree
     echo "worker $i: next options: $NEXT"
@@ -116,7 +125,7 @@ EOF
   done
   ;;
 log) tail -n 40 -f "$ROOT/.oma/fleet-${2:-1}.log" ;;
-''|*[!0-9]*) sed -n '2,23p' "$0" ;;
+''|*[!0-9]*) sed -n '2,25p' "$0" ;;
 *)
   command -v tmux >/dev/null || { echo "fleet: needs tmux"; exit 1; }
   N="$1"; [ "$N" -ge 1 ] && [ "$N" -le 16 ] || { echo "fleet: 1 to 16 workers"; exit 1; }
