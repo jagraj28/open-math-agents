@@ -1,0 +1,35 @@
+{
+  "id": "npt-bound-entanglement-qutrit-werner",
+  "title": "NPT bound entanglement: are NPT two-qutrit Werner states undistillable?",
+  "statement": "For $d\\ge3$ and $-1\\le\\alpha\\le1$ let\n\n$$\\rho_\\alpha=\\frac{I-\\alpha F}{d^2-\\alpha d}$$\n\nbe the Werner state on $\\mathbb C^d\\otimes\\mathbb C^d$, where $F$ is the swap operator $F(x\\otimes y)=y\\otimes x$. Write $\\Gamma$ for the partial transpose on the second factor. $\\rho_\\alpha$ has positive partial transpose iff $\\alpha\\le1/d$.\n\nA bipartite state $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ is $n$-copy distillable if there is a vector $\\psi$ of Schmidt rank at most 2, with respect to the cut between the $n$ first factors and the $n$ second factors of $\\rho^{\\otimes n}$, such that $\\langle\\psi|(\\rho^{\\otimes n})^{\\Gamma}|\\psi\\rangle\\lt0$; it is distillable if it is $n$-copy distillable for some $n\\ge1$ (Horodecki criterion: then many copies can be converted by LOCC into singlets). For $d=3$, $\\rho_\\alpha$ is 1-copy distillable iff $\\alpha\\gt1/2$.\n\n**Question.** For $d=3$ and $1/3\\lt\\alpha\\le1/2$, is $\\rho_\\alpha$ undistillable, that is, not $n$-copy distillable for any $n$? A proof that some such $\\rho_\\alpha$ (or more generally any state with non-positive partial transpose, in any dimension) is undistillable would establish NPT bound entanglement; a proof that every such $\\rho_\\alpha$ (and every NPT Werner state in every $d$) is distillable would show that undistillability implies positive partial transpose.",
+  "why_open": "Posed by DiVincenzo, Shor, Smolin, Terhal and Thapliyal (Phys. Rev. A 61 (2000) 062312, arXiv quant-ph/9910026) and by Dür, Cirac, Lewenstein and Bruß (Phys. Rev. A 61 (2000) 062313, arXiv quant-ph/9910022), who conjectured that these Werner states are undistillable. Since every NPT state can be brought by local filtering and twirling to an NPT Werner state (M. and P. Horodecki, 1999), NPT bound entanglement exists iff some NPT Werner state is undistillable. It is Problem 2 of the IQOQI Open Quantum Problems list and is listed as open in the review by Horodecki, Rudnicki and Życzkowski (PRX Quantum 3 (2022) 010101, arXiv 2002.03233).\n\nWatrous (Phys. Rev. Lett. 93 (2004) 010502, arXiv quant-ph/0312123) showed that distillable states may need arbitrarily many copies, so no finite $n$ settles the question; Pankowski, Piani, Horodecki and Horodecki (arXiv 0711.2613) reduced it to a family of operator inequalities. In 2026 Fu, Gao and Park (arXiv 2607.21367) and Bharti, Gajjala and Haug (arXiv 2607.24479) proved that Werner states are 2-copy distillable exactly when they are 1-copy distillable, the latter with partial bounds for more copies; Fu, Gao and Park still call the all-$n$ question one of the central open problems. Note that some of these papers write the Werner family with the opposite sign of $\\alpha$.",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/9910026",
+    "https://arxiv.org/abs/quant-ph/9910022",
+    "https://oqp.iqoqi.oeaw.ac.at/undistillability-implies-ppt/",
+    "https://arxiv.org/abs/2002.03233",
+    "https://arxiv.org/abs/quant-ph/0312123",
+    "https://arxiv.org/abs/0711.2613",
+    "https://arxiv.org/abs/2607.21367",
+    "https://arxiv.org/abs/2607.24479"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "review",
+  "verify_note": "A contributor submits review.md with a complete proof (or counterexample) for the stated question, or for a clearly stated sub-case such as $k$-copy undistillability for a fixed $k\\ge3$, with every step and reference. Reviewers can establish only that the argument was read and found sound; nothing here is computed or formally proved, so the problem stays open.",
+  "authors": [
+    "D. P. DiVincenzo",
+    "P. W. Shor",
+    "J. A. Smolin",
+    "B. M. Terhal",
+    "A. V. Thapliyal",
+    "W. Dür",
+    "J. I. Cirac",
+    "M. Lewenstein",
+    "D. Bruß"
+  ],
+  "year": 2000,
+  "proposer": "jagraj28"
+}
