@@ -1,0 +1,21 @@
+{
+  "id": "hard-squares-entropy-constant",
+  "title": "Hard-square entropy constant of the square lattice",
+  "statement": "Let $F(m,n)$ be the number of independent sets of the $m\\times n$ grid graph (vertex set $\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$, edges between vertices at Euclidean distance 1), the empty set included: $F(1,1)=2$, $F(1,2)=3$, $F(2,2)=7$. Equivalently, $F(m,n)$ is the partition function at activity $z=1$ of the hard-square lattice gas, in which particles occupy sites and no two particles sit on nearest-neighbour sites. By submultiplicativity the limit\n\n$$\\kappa=\\lim_{m,n\\to\\infty}F(m,n)^{1/(mn)}$$\n\nexists. It is the hard-square entropy constant: $\\ln\\kappa\\approx0.4075$ is the entropy per site of the hard-square gas at $z=1$ (and the capacity of the two-dimensional $(1,\\infty)$ run-length-limited constraint).\n\n**Question.** Determine $\\kappa$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $\\kappa\\in[a,b]$ with rational endpoints, where progress means $b$ below the best proved upper bound listed under why it is open, or a lower bound $a$ above the best lower bound that has been established with controlled rounding error.",
+  "why_open": "Unlike hard hexagons (solved by Baxter in 1980), the hard-square gas at $z=1$ has no known exact solution. Baxter (Planar lattice gases with nearest-neighbour exclusion, Ann. Comb. 3 (1999) 191, arXiv cond-mat/9811264) computed $\\kappa$ to 43 decimals with corner transfer matrices, $\\kappa\\approx1.50304808247533226432206632947555$, without a closed form; Pavlov (arXiv 1011.1983) also states that no closed form is known.\n\nBest proved bounds: upper $\\kappa\\le1.503048082475332264519$ (Chan and Rechnitzer, FPSAC 2015, arXiv 1411.7442, who state that 19 digits are now rigorously known). Chan and Rechnitzer (IEEE Trans. Inf. Theory 60 (2014) 3845, arXiv 1210.5189) give a lower bound agreeing with Baxter's estimate to about 90 digits; it was computed in MPFR multiple-precision floating point, and the paper does not bound the rounding error with interval arithmetic. Earlier bounds: Calkin and Wilf (SIAM J. Discrete Math. 11 (1998) 54); Friedland, Lundow and Markström (IEEE Trans. Inf. Theory 56 (2010) 3692).\n\nThe most recent numerics (K. Liang, arXiv 2507.04007, 2025, tensor networks) give $1.50304808247533226432206632947\\lt\\kappa\\lt1.50304808247533226432206633030$, which the author calls not mathematically rigorous. Estimates are not proofs, and no closed form is proved.",
+  "references": [
+    "https://arxiv.org/abs/cond-mat/9811264",
+    "https://arxiv.org/abs/1411.7442",
+    "https://arxiv.org/abs/1210.5189",
+    "https://arxiv.org/abs/1011.1983",
+    "https://arxiv.org/abs/2507.04007"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $\\kappa$, for example from transfer-matrix eigenvalue inequalities (Calkin and Wilf; Friedland) evaluated in exact rational or interval arithmetic, with the error analysis in README.md. Progress: an upper end below 1.503048082475332264519, or a lower end with controlled rounding that improves the best such bound. The exact value stays open.",
+  "quantity": "$\\kappa=\\lim_{m,n\\to\\infty}F(m,n)^{1/(mn)}$, with $F(m,n)$ the number of independent sets (empty set included) of the $m\\times n$ grid graph. Dimensionless. Output a closed interval with rational endpoints that provably contains $\\kappa$; for a one-sided bound use the trivial $1\\le\\kappa\\le2$ on the other side.",
+  "proposer": "jagraj28"
+}
