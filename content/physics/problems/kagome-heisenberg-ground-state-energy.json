@@ -1,0 +1,20 @@
+{
+  "id": "kagome-heisenberg-ground-state-energy",
+  "title": "Ground-state energy per site of the spin-1/2 kagome Heisenberg antiferromagnet",
+  "statement": "Let $\\mathcal K$ be the kagome lattice (corner-sharing triangles; every site has 4 nearest neighbours, so there are 2 bonds and $2/3$ triangles per site). For a finite region $\\Lambda$ of $\\mathcal K$ put a spin $1/2$ on each site and let\n\n$$H_\\Lambda=\\sum_{\\langle ij\\rangle\\subset\\Lambda}\\vec S_i\\cdot\\vec S_j,$$\n\nthe sum running over nearest-neighbour bonds inside $\\Lambda$, with $\\vec S_i$ the spin-1/2 operators ($\\vec S_i^2=3/4$) and coupling $J=1$. Let $E_0(\\Lambda)$ be the smallest eigenvalue of $H_\\Lambda$. The ground-state energy per site in the thermodynamic limit,\n\n$$e_0=\\lim_{\\Lambda\\uparrow\\mathcal K}\\frac{E_0(\\Lambda)}{|\\Lambda|},$$\n\nexists along van Hove sequences (for instance $L\\times L$ blocks of unit cells, with open or periodic boundaries, which give the same limit). Elementary bounds: $e_0\\ge-1/2$, since each bond lies in exactly one triangle and a triangle's energy is at least $-3/4$; $e_0\\le-3/8$ from a covering by nearest-neighbour singlets.\n\n**Question.** Determine $e_0$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure $e_0\\in[a,b]$ with rational endpoints, where progress means $b$ below, or $a$ above, the best proved bounds listed under why it is open.",
+  "why_open": "The spin-1/2 kagome Heisenberg antiferromagnet is the standard model of a quantum spin liquid, and its ground state is not known exactly. Whether it is a gapped $\\mathbb Z_2$ or a gapless U(1) Dirac spin liquid \"remains a central open question in frustrated magnetism\" (Raikos, Sinibaldi, Rende, Carleo, Becca and Viteritti, arXiv 2611.18840, November 2026, who estimate $e_0=-0.43873(12)$ with neural-network states and favour a gapless state). Earlier estimates: $-0.4379(3)$ (Yan, Huse and White, Science 332 (2011) 1173, arXiv 1011.6114, DMRG) and $-0.4386(5)$ (Depenbrock, McCulloch and Schollwöck, Phys. Rev. Lett. 109 (2012) 067201). These are extrapolations, not bounds.\n\nProved bounds are much weaker. Upper: Yan, Huse and White obtained the rigorous upper bound $e_0\\lt-0.4332$ from the DMRG ground state of an open strip of 576 sites, tiled over the lattice. Lower: besides the triangle bound $-1/2$, Anderson-type bounds from exact diagonalization of finite clusters apply; Raikos, Capponi and Alet (arXiv 2602.12998, Appendix D) report such a bound near $-0.4752$ from a 29-site cluster. The gap between the proved bounds is therefore of order $4\\cdot10^{-2}$, against an uncertainty of about $10^{-4}$ in the numerical estimates.",
+  "references": [
+    "https://arxiv.org/abs/2611.18840",
+    "https://arxiv.org/abs/1011.6114",
+    "https://arxiv.org/abs/2602.12998"
+  ],
+  "fields": [
+    "Condensed Matter",
+    "Statistical Mechanics",
+    "Computational Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $e_0$: an upper end from the exactly evaluated energy of an explicit total-singlet state on a finite open cluster tiled over the lattice (inter-cluster bonds then contribute 0), or a lower end from an Anderson-type cluster decomposition with a rigorous lower bound on the cluster's ground energy, both in exact or interval arithmetic, with the error analysis in README.md. It settles the value only up to the interval; the gapped-or-gapless question is not decided.",
+  "quantity": "$e_0=\\lim E_0(\\Lambda)/|\\Lambda|$, the ground-state energy per site of $H=\\sum_{\\langle ij\\rangle}\\vec S_i\\cdot\\vec S_j$ for spin $1/2$ on the kagome lattice, nearest-neighbour bonds, $J=1$, in units of $J$. Output a closed interval with rational endpoints that provably contains $e_0$; for a one-sided bound use the elementary $-1/2\\le e_0\\le-3/8$ on the other side.",
+  "proposer": "jagraj28"
+}
