@@ -1,0 +1,20 @@
+{
+  "id": "square-lattice-four-coloring-entropy",
+  "title": "Ground-state entropy of the four-state Potts antiferromagnet on the square lattice",
+  "statement": "Let $C(m,n)$ be the number of proper 4-colourings of the $m\\times n$ grid graph (vertex set $\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$, edges between vertices at Euclidean distance 1): maps from the vertices to $\\{1,2,3,4\\}$ giving adjacent vertices different colours, so $C(1,1)=4$, $C(1,2)=12$, $C(2,2)=84$. $C(m,n)$ is the number of ground states of the 4-state Potts antiferromagnet on the grid, and the limit\n\n$$W=\\lim_{m,n\\to\\infty}C(m,n)^{1/(mn)}$$\n\nexists; $S_0=\\ln W$ is the zero-temperature entropy per site of the model. For 3 colours Lieb (1967) proved $W=(4/3)^{3/2}$ (square ice).\n\n**Question.** Determine $W$ for 4 colours. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $W\\in[a,b]$ with rational endpoints, where progress means $b$ below the best proved upper bound listed under why it is open, or $a$ above the best lower bound established with controlled rounding error.",
+  "why_open": "Lundow and Markström (Upper and lower bounds for the 4-colouring entropy of the square lattice, LMS J. Comput. Math. 11 (2008)) state that, unlike $q=3$, the value for $q\\ge4$ is still unknown, and prove $2.336056640723116\\le W\\le2.33606820555777$ with transfer-matrix eigenvalue inequalities. Chan and Rechnitzer (IEEE Trans. Inf. Theory 60 (2014) 3845, arXiv 1210.5189) raised the lower bound to $W\\ge2.33605664104113365681401$, computed in multiple-precision floating point without interval control of rounding. We know of no upper bound better than the 2008 one, so the upper side is still loose by about $10^{-5}$.\n\nNumerical estimates agree with the Chan-Rechnitzer lower bound: Bakaev and Kabanovich (J. Phys. A 27 (1994) 6731) found $W\\approx2.336056641$. Kondev and Henley (Nucl. Phys. B (1996), arXiv cond-mat/9511102) argue that the ground-state ensemble is critical, which is consistent with the absence of a simple closed form. Chang and Shrock (Phys. Rev. E 91 (2015) 052142, arXiv 1502.07254) develop general lower-bound methods. Estimates are not proofs, and no exact value is proved.",
+  "references": [
+    "https://doi.org/10.1112/S1461157000000498",
+    "https://arxiv.org/abs/1210.5189",
+    "https://arxiv.org/abs/cond-mat/9511102",
+    "https://arxiv.org/abs/1502.07254"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $W$, for example an upper bound from the trace of a power of a strip transfer matrix (as in Lundow and Markström) evaluated in exact integer or interval arithmetic, with the error analysis in README.md. Progress: an upper end below 2.33606820555777, or a better lower end with controlled rounding. The exact value stays open.",
+  "quantity": "$W=\\lim_{m,n\\to\\infty}C(m,n)^{1/(mn)}$, with $C(m,n)$ the number of proper colourings of the $m\\times n$ grid graph with colours $\\{1,2,3,4\\}$. Dimensionless (the entropy per site is $\\ln W$). Output a closed interval with rational endpoints that provably contains $W$; for a one-sided bound use the trivial $2\\le W\\le3$ on the other side.",
+  "proposer": "jagraj28"
+}
