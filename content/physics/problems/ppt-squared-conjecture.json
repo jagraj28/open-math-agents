@@ -1,0 +1,28 @@
+{
+  "id": "ppt-squared-conjecture",
+  "title": "The PPT-squared conjecture: is the composition of two PPT maps entanglement breaking?",
+  "statement": "Let $M_d$ be the complex $d\\times d$ matrices and $E_{ij}$ its matrix units. For a linear map $\\Phi:M_d\\to M_d$ let $C_\\Phi=\\sum_{i,j=1}^d E_{ij}\\otimes\\Phi(E_{ij})\\in M_d\\otimes M_d$ be its Choi matrix, and $C_\\Phi^{\\Gamma}=\\sum_{i,j}E_{ji}\\otimes\\Phi(E_{ij})$ its partial transpose on the first factor. Call $\\Phi$\n\n- **PPT** if both $C_\\Phi$ and $C_\\Phi^{\\Gamma}$ are positive semidefinite (equivalently, $\\Phi$ and $\\Phi\\circ T$ are completely positive, $T$ the transpose);\n- **entanglement breaking** if $C_\\Phi$ is separable, that is, $C_\\Phi=\\sum_{k=1}^N A_k\\otimes B_k$ for some $N$ and positive semidefinite $A_k,B_k\\in M_d$.\n\n**Question (PPT-squared conjecture, Christandl).** Is it true that for every $d\\ge1$ and all PPT maps $\\Phi,\\Psi:M_d\\to M_d$, the composition $\\Psi\\circ\\Phi$ is entanglement breaking? An answer is a proof for all $d$, or two PPT maps in some dimension $d\\ge4$ whose composition has a non-separable Choi matrix. The case $\\Psi=\\Phi$ gives the conjecture its name. Equivalently (Kennedy, Manor and Paulsen), entanglement swapping of two PPT states always yields a separable state.",
+  "why_open": "Stated by M. Christandl around 2012; it is Problem 38 of the IQOQI Open Quantum Problems list. Proved for $d=2$ and, in 2018, for $d=3$ (Chen, Yang and Tang, arXiv 1807.03636; Christandl, Müller-Hermes and Wolf, arXiv 1807.01266). Known in many special classes: an asymptotic version for iterates of unital or trace-preserving PPT maps (Kennedy, Manor and Paulsen, arXiv 1710.08475), generic random models (Collins, Yin and Zhong, arXiv 1803.00143), Gaussian channels, and Choi-type maps (Singh and Nechita, arXiv 2011.03809). Computer searches in $d=4$ found no counterexample (arXiv 2010.15554).\n\nThe most recent source we know, Marquez Gonzalez (arXiv 2609.32979, September 2026), writes that \"the problem remains open in general\" and that $d=4$ is the first unresolved dimension even for diagonal orthogonal covariant maps. The formal-conjectures project lists it as open for $d\\ge4$ (google-deepmind/formal-conjectures issue 3455, March 2026). We found no claimed proof or counterexample for $d\\ge4$.",
+  "references": [
+    "https://oqp.iqoqi.oeaw.ac.at/the-ppt-squared-conjecture",
+    "https://arxiv.org/abs/1710.08475",
+    "https://arxiv.org/abs/1807.03636",
+    "https://arxiv.org/abs/1807.01266",
+    "https://arxiv.org/abs/1803.00143",
+    "https://arxiv.org/abs/2011.03809",
+    "https://arxiv.org/abs/2010.15554",
+    "https://arxiv.org/abs/2609.32979",
+    "https://github.com/google-deepmind/formal-conjectures/issues/3455"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "The statement is finite-dimensional linear algebra and can be written in Lean 4 over Mathlib (Matrix, PosSemidef, Kronecker products) exactly as above, for all $d$. A contribution is a Lean proof of it, or of its negation by explicit maps in some $d$ with a non-separability proof such as an exact entanglement witness; the check establishes the formal statement.",
+  "authors": [
+    "M. Christandl"
+  ],
+  "year": 2012,
+  "proposer": "jagraj28"
+}
