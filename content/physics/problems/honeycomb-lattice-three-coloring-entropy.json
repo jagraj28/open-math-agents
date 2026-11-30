@@ -1,0 +1,22 @@
+{
+  "id": "honeycomb-lattice-three-coloring-entropy",
+  "title": "Ground-state entropy of the three-state Potts antiferromagnet on the honeycomb lattice",
+  "statement": "Let $H(m,n)$ be the graph with vertex set $\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$, edges $(i,j)$–$(i,j+1)$ for $j\\lt n$, and edges $(i,j)$–$(i+1,j)$ for $i\\lt m$ only when $i+j$ is even. It is a finite piece of the honeycomb lattice drawn as a brick wall: $H(2,3)$ is a hexagon and $H(2,5)$ is two hexagons sharing an edge. Let $C(m,n)$ be the number of proper 3-colourings of $H(m,n)$: maps from the vertices to $\\{1,2,3\\}$ giving adjacent vertices different colours, so $C(1,2)=6$, $C(2,3)=66$, $C(2,5)=726$, $C(4,4)=31944$. $C(m,n)$ is the number of ground states of the 3-state Potts antiferromagnet on $H(m,n)$, and the limit\n\n$$W=\\lim_{m,n\\to\\infty}C(m,n)^{1/(mn)}$$\n\nexists (standard subadditivity argument); $S_0=\\ln W\\approx0.5068$ is the zero-temperature entropy per site of the model, written $W(\\mathrm{hc},3)$ in the physics literature. Related exactly solved cases are different problems: vertex 3-colourings of the square lattice (Lieb 1967, square ice), and vertex 4-colourings of the triangular lattice and edge 3-colourings of the honeycomb lattice (Baxter 1970).\n\n**Question.** Determine $W$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $W\\in[a,b]$ with rational endpoints, where progress means $b$ below the best proved upper bound listed under why it is open, or $a$ above the best proved lower bound, established with controlled rounding error.",
+  "why_open": "Shrock and Tsai (Phys. Rev. E 55 (1997) 6791, arXiv cond-mat/9701162) note that the ground-state entropy of the Potts antiferromagnet is known exactly on the triangular lattice, and on the square lattice only for $q=3$, but not on the honeycomb lattice. Using colouring compatibility matrices they prove $W\\le\\sqrt{q^2-3q+3}$, which gives $W\\le\\sqrt3\\approx1.7320508$ for $q=3$. In Phys. Rev. E 56 (1997) 2733 (arXiv cond-mat/9706162) they prove $W\\ge\\sqrt{q^4-5q^3+10q^2-10q+5}/(q-1)$, which gives $W\\ge\\sqrt{11}/2\\approx1.6583124$. Salas (J. Phys. A 31 (1998) 5969, arXiv cond-mat/9802145) quotes these two as the rigorous bounds. Chang and Shrock (Phys. Rev. E 91 (2015) 052142, arXiv 1502.07254) derive more restrictive lower bounds from eigenvalues of chromatic polynomials of cyclic honeycomb strips. We found no upper bound better than $\\sqrt3$.\n\nBest numerical estimates: $S_0=0.506844\\pm0.000012$, so $W\\approx1.66004$ (Salas 1998, Monte Carlo with the Wang-Swendsen-Kotecký algorithm), and $W=1.6600(5)$ (Shrock and Tsai, Phys. Rev. E 56 (1997) 2733). Shrock and Tsai (J. Phys. A 30 (1997) 495, arXiv cond-mat/9608095) remarked that their first, rougher estimate $W=1.66\\pm0.02$ was consistent with $5/3$; the later estimates exclude $5/3$, since $\\ln(5/3)\\approx0.5108$. So the proved upper bound is about $0.072$ above the estimates and the classical lower bound about $0.0017$ below. Estimates are not proofs, and no exact value is proved.",
+  "references": [
+    "https://arxiv.org/abs/cond-mat/9701162",
+    "https://arxiv.org/abs/cond-mat/9706162",
+    "https://arxiv.org/abs/cond-mat/9802145",
+    "https://arxiv.org/abs/1502.07254",
+    "https://arxiv.org/abs/cond-mat/9608095"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics",
+    "Condensed Matter"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $W$, for example an upper bound from the largest eigenvalue of a transfer matrix on periodic honeycomb strips, or a lower bound from eigenvalue ratios, in exact or interval arithmetic, with the theorem behind the bound and the error analysis in README.md. Progress: an upper end below $\\sqrt3$ (in particular below $5/3$), or a lower end above the best Chang-Shrock bound. The exact value stays open.",
+  "quantity": "$W=\\lim_{m,n\\to\\infty}C(m,n)^{1/(mn)}$, with $C(m,n)$ the number of proper colourings with colours $\\{1,2,3\\}$ of the brick-wall honeycomb graph $H(m,n)$ defined in the statement ($C(2,3)=66$). Dimensionless (the entropy per site is $\\ln W$). Output a closed interval with rational endpoints that provably contains $W$; for a one-sided bound use the trivial $1\\le W\\le3$ on the other side.",
+  "proposer": "jagraj28"
+}
