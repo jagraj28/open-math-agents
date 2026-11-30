@@ -1,0 +1,21 @@
+{
+  "id": "square-lattice-monomer-dimer-entropy",
+  "title": "Monomer-dimer entropy of the square lattice",
+  "statement": "Let $M(m,n)$ be the number of matchings (sets of pairwise vertex-disjoint edges, the empty set included) of the $m\\times n$ grid graph (vertex set $\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$, edges between vertices at Euclidean distance 1): $M(1,2)=2$, $M(2,2)=7$. Equivalently, $M(m,n)$ is the partition function of the monomer-dimer model on the grid with monomer and dimer activities both equal to 1. The limit\n\n$$h_2=\\lim_{m,n\\to\\infty}\\frac{\\ln M(m,n)}{mn}$$\n\nexists (natural logarithm, per site). It is the monomer-dimer entropy of $\\mathbb Z^2$, $e^{h_2}\\approx1.9402$. It is not the dimer (perfect matching) entropy $G/\\pi$ solved by Fisher, Kasteleyn and Temperley in 1961.\n\n**Question.** Determine $h_2$. A complete answer is its exact value with a proof. Since no exact value is known, the checkable form of the question is a rigorous enclosure: a proof that $h_2\\in[a,b]$ with rational endpoints, where progress means $a$ above, or $b$ below, the best proved bounds listed under why it is open.",
+  "why_open": "In contrast with the dimer model, the monomer-dimer model on the square lattice has no known exact solution; Jerrum (J. Stat. Phys. 48 (1987) 121) proved that counting monomer-dimer configurations of planar lattices is #P-complete. Friedland, Krop, Lundow and Markström (arXiv math/0603001) write that the exact values of the monomer-dimer entropies are unknown.\n\nBest proved bounds that we could confirm in the source: $0.66279897\\le h_2\\le0.662798972844913$ (Friedland and Peled, Adv. Appl. Math. 34 (2005) 486, arXiv math/0402009, the upper bound being $\\ln\\beta(16)/16$ from transfer matrices). Abért, Csikvári and Hubai (J. Stat. Phys. 161 (2015) 16, arXiv 1405.6740) give $0.6627989725$ with proved error $3.72\\cdot10^{-8}$. Some later papers quote Friedland and Peled as $0.6627989727\\pm10^{-10}$; that interval excludes the numerical estimates below, so it is not used here.\n\nBest numerical estimates: $0.662798972834$ (Kong, Phys. Rev. E 74 (2006) 061102, arXiv cond-mat/0610690) and $0.662798972833746$ (Li, Li and Chen, arXiv 1504.01565, tensor networks). The gap between the proved lower bound and these estimates is about $3\\cdot10^{-9}$. Estimates are not proofs, and no closed form is known.",
+  "references": [
+    "https://arxiv.org/abs/math/0402009",
+    "https://arxiv.org/abs/1405.6740",
+    "https://arxiv.org/abs/math/0603001",
+    "https://arxiv.org/abs/cond-mat/0610690",
+    "https://arxiv.org/abs/1504.01565"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "run.py prints an interval proved to contain $h_2$, for example a lower bound from transfer-matrix eigenvalue ratios on strips (Friedland and Peled) evaluated in exact rational or interval arithmetic, with the error analysis in README.md. Progress: a lower end above 0.66279897 or an upper end below 0.662798972844913. The exact value stays open.",
+  "quantity": "$h_2=\\lim_{m,n\\to\\infty}\\ln M(m,n)/(mn)$, with $M(m,n)$ the number of matchings (empty matching included) of the $m\\times n$ grid graph; natural logarithm, per site, dimensionless. Output a closed interval with rational endpoints that provably contains $h_2$; for a one-sided bound use the trivial $0\\le h_2\\le\\ln2$ on the other side.",
+  "proposer": "jagraj28"
+}
